@@ -1,2 +1,0 @@
-/usr/bin/ar qc libstream_compute.a CMakeFiles/stream_compute.dir/src/core/mmap_handler.cpp.o
-/usr/bin/ranlib libstream_compute.a
