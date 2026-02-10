@@ -1,6 +1,9 @@
 #pragma once
 
 #include <sys/mman.h>
+#include <string>
+#include <sys/stat.h>
+#include <fcntl.h>
 
 namespace stream_compute {
 /**
@@ -63,5 +66,6 @@ private:
     size_t mapped_size_;
     int fd_;
     bool read_only_;
-}
+    void* mapped_base_; // Base address as returned by mmap
+};
 }
