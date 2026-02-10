@@ -1,0 +1,33 @@
+Start testing: Feb 10 17:24 CST
+----------------------------------------------------------
+1/1 Testing: mmap_handler_test
+1/1 Test: mmap_handler_test
+Command: "/home/pine/document/SteamComputingAVX2/build/test_mmap_handler"
+Directory: /home/pine/document/SteamComputingAVX2/build
+"mmap_handler_test" start time: Feb 10 17:24 CST
+Output:
+----------------------------------------------------------
+Starting mmap_handler tests...
+=== Testing basic file mapping ===
+✓ Basic mapping test passed
+=== Testing constructor mapping ===
+✓ Constructor mapping test passed
+=== Testing offset mapping ===
+✓ Offset mapping test passed
+=== Testing writable mapping ===
+✓ Writable mapping test passed
+=== Testing move semantics ===
+✓ Move semantics test passed
+=== Testing unmap and remap ===
+✓ Unmap and remap test passed
+
+🎉 All tests passed!
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"mmap_handler_test" end time: Feb 10 17:24 CST
+"mmap_handler_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Feb 10 17:24 CST

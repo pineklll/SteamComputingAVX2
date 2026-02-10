@@ -1,0 +1,1 @@
+/usr/bin/c++  -g -O0 -Wall -Wextra -pedantic -g CMakeFiles/example_basic_usage.dir/examples/basic_usage.cpp.o -o example_basic_usage  libstream_compute.a -lpthread 
