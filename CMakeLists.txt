@@ -16,35 +16,29 @@ endif()
 # Include directories
 include_directories(${CMAKE_SOURCE_DIR}/include)
 
-# Source files
-set(SOURCES
-    src/core/mmap_handler.cpp
-)
-
-# Create static library
-add_library(stream_compute STATIC ${SOURCES})
-
-# Link libraries
-target_link_libraries(stream_compute PRIVATE pthread)
-
-# Tests
-enable_testing()
-
-# Test executable
-add_executable(test_mmap_handler tests/test_mmap_handler.cpp)
-target_link_libraries(test_mmap_handler stream_compute)
-
-# Add test
-add_test(NAME mmap_handler_test COMMAND test_mmap_handler)
-
-# Example executable
-add_executable(example_basic_usage examples/basic_usage.cpp)
-target_link_libraries(example_basic_usage stream_compute)
+# Try to find system GoogleTest first
+find_package(GTest QUIET)
+if(GTest_FOUND)
+    message(STATUS "Found GoogleTest, building with unit tests")
+    # Use system GoogleTest
+    add_executable(main 
+            src/main.cpp
+            tests/unit_tests.cpp
+            src/core/mmap_handler.cpp)
+    target_link_libraries(main GTest::gtest_main pthread)
+    
+    # Create a simple demo executable without GoogleTest dependency
+    add_executable(demo examples/example_usage.cpp src/core/mmap_handler.cpp)
+    target_link_libraries(demo pthread)
+else()
+    message(STATUS "GoogleTest not found, building basic demo executable")
+    # Fallback: Create a simple demo without GoogleTest
+    add_executable(demo examples/example_usage.cpp src/core/mmap_handler.cpp)
+    target_link_libraries(demo pthread)
+endif()
 
 # Install targets
-install(TARGETS stream_compute
-    ARCHIVE DESTINATION lib
-    LIBRARY DESTINATION lib
+install(TARGETS main demo
     RUNTIME DESTINATION bin
 )
 
